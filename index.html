@@ -1,956 +1,124 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#123b78">
-<title>EduTrain Pro | منظومة التدريب الإلكتروني</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123b78"><title>EduTrain Pro | منظومة التدريب الإلكتروني</title>
 <style>
 :root{--navy:#102f61;--blue:#1769c2;--cyan:#39a6d8;--bg:#f3f7fc;--ink:#193454;--muted:#66788e;--line:#dce6f1;--white:#fff;--gold:#e7b64c;--green:#16875f;--red:#c84b55}
 *{box-sizing:border-box}
 html{font-size:16px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;background:var(--bg);font-family:Tahoma,"Arial",sans-serif;color:var(--ink);font-size:15px;line-height:1.65;direction:rtl}
-button,input,select,textarea{font:inherit;font-size:14px;line-height:1.5}
+button,input,select,textarea{font-family:Tahoma,Arial,sans-serif;font-size:14px;line-height:1.5}
 button{cursor:pointer}
 h1,h2,h3,p,label,button,a,span,td,th{unicode-bidi:plaintext}
 ::placeholder{color:#8494a8;opacity:1}
 :focus-visible{outline:3px solid #7bb8f4;outline-offset:2px}
-.hidden{display:none!important}
-header{background:linear-gradient(115deg,#0b2855,#1769c2 65%,#3b9bd3);color:white;padding:20px max(18px,calc((100% - 1200px)/2));display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
-header .brand{display:flex;align-items:center;gap:12px}
-header .logo{width:48px;height:48px;border-radius:14px;background:#ffffff20;border:1px solid #ffffff55;display:grid;place-items:center;font-family:Arial,sans-serif;font-weight:800;letter-spacing:-1px;font-size:18px;box-shadow:0 5px 15px #061b3d35}
-header h1{font-size:25px;margin:0;letter-spacing:.2px;line-height:1.35}
-header p{margin:5px 0 0;color:#d9edff;font-size:13px;line-height:1.7}
-.header-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.btn{border:0;border-radius:10px;background:var(--blue);color:white;padding:10px 15px;font-weight:bold;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
-.btn:disabled{opacity:.6;cursor:not-allowed}
-.btn.light{background:#fff;color:var(--navy)}
-.btn.ghost{background:#eaf2fb;color:var(--navy);border:1px solid var(--line)}
-.btn.red{background:var(--red)}
-.btn.green{background:var(--green)}
-.btn.small{font-size:12px;padding:7px 10px}
-main{max-width:1200px;margin:22px auto;padding:0 16px}
-.hero{background:linear-gradient(120deg,#e8f3ff,#fff);border:1px solid #d6e7f8;border-radius:18px;padding:28px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:210px;box-shadow:0 8px 25px #173c6808}
-.hero h2{font-size:clamp(23px,4vw,34px);color:var(--navy);margin:0 0 10px}
-.hero p{line-height:1.9;color:#52677f;margin:0;max-width:720px}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+header{background:linear-gradient(115deg,#0b2855,#1769c2 65%,#3b9bd3);color:white;padding:20px max(18px,calc((100% - 1200px)/2));display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}header .brand{display:flex;align-items:center;gap:12px}header .logo{width:48px;height:48px;border-radius:14px;background:#ffffff20;border:1px solid #ffffff55;display:grid;place-items:center;font-size:25px}header h1{font-size:25px;margin:0}header p{margin:5px 0 0;color:#d9edff;font-size:13px}.header-actions{display:flex;gap:8px;align-items:center}
+.btn{border:0;border-radius:10px;background:var(--blue);color:white;padding:10px 15px;font-weight:bold}.btn.light{background:#fff;color:var(--navy)}.btn.ghost{background:#eaf2fb;color:var(--navy);border:1px solid var(--line)}.btn.red{background:var(--red)}.btn.green{background:var(--green)}.btn.small{font-size:12px;padding:7px 10px}
+main{max-width:1200px;margin:22px auto;padding:0 16px}.hero{background:linear-gradient(120deg,#e8f3ff,#fff);border:1px solid #d6e7f8;border-radius:18px;padding:28px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:center;gap:20px}.hero h2{font-size:clamp(23px,4vw,34px);color:var(--navy);margin:0 0 10px}.hero p{line-height:1.9;color:#52677f;margin:0;max-width:720px}.hero .symbol{font-size:75px;opacity:.9}
+.layout{display:grid;grid-template-columns:245px 1fr;gap:17px}.side,.panel{background:white;border:1px solid var(--line);border-radius:16px;box-shadow:0 5px 18px #173c680c}.side{padding:12px;height:max-content;position:sticky;top:12px}.navbtn{width:100%;border:0;background:transparent;text-align:right;padding:12px;border-radius:10px;color:#36516f;font-weight:bold;margin:2px 0}.navbtn.active,.navbtn:hover{background:#eaf3ff;color:var(--blue)}.content{min-width:0}.panel{padding:20px;margin-bottom:16px}.panel h2{margin:0 0 16px;color:var(--navy);font-size:21px}.panel h3{color:var(--navy)}.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:12px}.field{grid-column:span 6;display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field.third{grid-column:span 4}label{font-size:13px;font-weight:bold;color:#435b76}input,select,textarea{border:1px solid #cbd9e8;border-radius:9px;padding:11px;background:#fbfdff;color:var(--ink);width:100%}textarea{min-height:85px;resize:vertical}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.stat{background:#f0f6fd;border:1px solid #dfebf8;border-radius:13px;padding:16px}.stat b{display:block;color:var(--blue);font-size:27px}.stat span{color:var(--muted);font-size:13px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.course{border:1px solid var(--line);border-radius:13px;overflow:hidden;background:white}.course-top{background:linear-gradient(120deg,#164c91,#2791c9);height:86px;color:white;padding:15px;font-size:30px}.course-body{padding:14px}.course-body h3{margin:0 0 8px;font-size:17px}.muted{color:var(--muted);font-size:13px;line-height:1.7}.pill{display:inline-block;background:#e9f3ff;color:#1a5b9e;padding:5px 9px;border-radius:30px;font-size:11px;margin:3px 0}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:620px}th,td{text-align:right;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#f0f5fb;color:var(--navy)}.empty{text-align:center;padding:30px;color:var(--muted)}.notice{padding:12px;background:#fff8e8;border:1px solid #f0dda8;border-radius:10px;font-size:13px;line-height:1.8;color:#795e21}.notice.ok{background:#eaf8f1;border-color:#bfe8d3;color:#176448}.userchip{font-size:12px;color:#e6f3ff}.auth{max-width:530px;margin:40px auto}.auth .panel{padding:25px}.link{color:var(--blue);text-decoration:underline;cursor:pointer}.footer{text-align:center;color:#718197;font-size:12px;padding:20px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.side{position:static;display:flex;overflow:auto;gap:4px}.navbtn{white-space:nowrap;width:auto}.cards{grid-template-columns:repeat(2,1fr)}.hero .symbol{display:none}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.field,.field.third{grid-column:1/-1}.cards{grid-template-columns:1fr}.hero{padding:20px}.panel{padding:15px}header h1{font-size:20px}}
+
+header .logo{font-family:Arial,sans-serif;font-weight:800;letter-spacing:-1px;font-size:18px;box-shadow:0 5px 15px #061b3d35}
+header h1{letter-spacing:.2px;line-height:1.35}
+header p{line-height:1.7}
+.hero{min-height:210px;box-shadow:0 8px 25px #173c6808}
 .hero .symbol{width:150px;height:150px;border-radius:28px;background:linear-gradient(145deg,#d5eaff,#f5fbff);border:1px solid #c8def4;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#1769c2;box-shadow:inset 0 0 0 9px #ffffff80}
 .hero .symbol span{font-size:31px;font-weight:800;letter-spacing:-1px}
 .hero .symbol small{font-size:10px;letter-spacing:3px;font-weight:bold;color:#5c7da2}
-.layout{display:grid;grid-template-columns:245px 1fr;gap:17px}
-.side,.panel{background:white;border:1px solid var(--line);border-radius:16px;box-shadow:0 5px 18px #173c680c}
-.side{padding:12px;height:max-content;position:sticky;top:12px}
-.navbtn{width:100%;border:0;background:transparent;text-align:right;padding:12px;border-radius:10px;color:#36516f;font-weight:bold;margin:2px 0;line-height:1.7}
-.navbtn.active,.navbtn:hover{background:#eaf3ff;color:var(--blue)}
-.content{min-width:0}
-.panel{padding:20px;margin-bottom:16px}
-.panel h2{margin:0 0 16px;color:var(--navy);font-size:21px;line-height:1.5}
-.panel h3{color:var(--navy);margin-top:0}
-.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:12px}
-.field{grid-column:span 6;display:flex;flex-direction:column;gap:6px}
-.field.full{grid-column:1/-1}
-.field.third{grid-column:span 4}
-label{font-size:13px;font-weight:bold;color:#435b76}
-input,select,textarea{border:1px solid #cbd9e8;border-radius:9px;padding:11px;background:#fbfdff;color:var(--ink);width:100%}
-textarea{min-height:85px;resize:vertical}
-.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.stat{background:#f0f6fd;border:1px solid #dfebf8;border-radius:13px;padding:16px}
-.stat b{display:block;color:var(--blue);font-size:27px}
-.stat span{color:var(--muted);font-size:13px}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;align-items:stretch}
-.course{border:1px solid var(--line);border-radius:13px;overflow:hidden;background:white;min-width:0;box-shadow:0 4px 13px #173c680a;transition:transform .15s ease,box-shadow .15s ease}
-.course:hover{transform:translateY(-2px);box-shadow:0 8px 20px #173c6815}
-.course-top{height:94px;display:flex;align-items:center;justify-content:flex-start;background:linear-gradient(120deg,#123d79,#1c75c6 70%,#45a5d2);color:white;padding:15px}
+.course-top{height:94px;display:flex;align-items:center;justify-content:flex-start;background:linear-gradient(120deg,#123d79,#1c75c6 70%,#45a5d2)}
 .course-mark{display:inline-flex;width:48px;height:48px;border:1px solid #ffffff85;border-radius:14px;align-items:center;justify-content:center;color:#fff;font:bold 17px Arial,sans-serif;background:#ffffff18}
-.course-body{padding:14px}
-.course-body h3{margin:0 0 8px;font-size:17px;line-height:1.5}
+.course-body h3{line-height:1.5}
 .course-body p{line-height:1.8}
-.muted{color:var(--muted);font-size:13px;line-height:1.7}
-.pill{display:inline-block;background:#e9f3ff;color:#1a5b9e;padding:5px 9px;border-radius:30px;font-size:11px;margin:3px 0}
-.tablewrap{overflow:auto}
-table{width:100%;border-collapse:collapse;min-width:620px}
-th,td{text-align:right;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
-th{background:#f0f5fb;color:var(--navy)}
-.empty{text-align:center;padding:28px;color:var(--muted);background:#f9fbfe;border:1px dashed var(--line);border-radius:12px}
-.notice{padding:12px 14px;background:#fff8e8;border:1px solid #f0dda8;border-radius:10px;font-size:13px;line-height:1.8;color:#795e21}
-.notice.ok{background:#eaf8f1;border-color:#bfe8d3;color:#176448}
-.notice.err{background:#fdecee;border-color:#f5c2c7;color:#842029}
-.userchip{font-size:12px;color:#e6f3ff}
-.auth{max-width:530px;margin:40px auto}
-.auth .panel{padding:25px}
-.link{color:var(--blue);text-decoration:underline;cursor:pointer}
-.footer{text-align:center;color:#718197;font-size:12px;padding:24px 16px}
-.subbox{background:#f7fafe;border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:12px}
-pre.rules{background:#0f223d;color:#e6f1ff;padding:14px;border-radius:10px;overflow:auto;direction:ltr;text-align:left;font-size:12px;line-height:1.5}
-@media(max-width:800px){
-  .layout{grid-template-columns:1fr}
-  .side{position:static;display:flex;overflow:auto;gap:4px}
-  .navbtn{white-space:nowrap;width:auto}
-  .cards{grid-template-columns:repeat(2,1fr)}
-  .hero .symbol{display:none}
-  .stats{grid-template-columns:repeat(2,1fr)}
-}
-@media(max-width:520px){
-  .field,.field.third{grid-column:1/-1}
-  .cards{grid-template-columns:1fr}
-  .hero{padding:20px}
-  .panel{padding:15px}
-  header h1{font-size:20px}
-}
-</style>
-</head>
+.cards{align-items:stretch}
+.course{min-width:0;box-shadow:0 4px 13px #173c680a;transition:transform .15s ease,box-shadow .15s ease}
+.course:hover{transform:translateY(-2px);box-shadow:0 8px 20px #173c6815}
+.panel h2{line-height:1.5}
+.navbtn{line-height:1.7}
+</style></head>
 <body>
-<header>
-  <div class="brand">
-    <div class="logo" aria-label="EduTrain Pro">EP</div>
-    <div>
-      <h1>EduTrain Pro</h1>
-      <p>منظومة التدريب والتعلم الإلكتروني الذكي</p>
-    </div>
-  </div>
-  <div class="header-actions">
-    <span id="userLabel" class="userchip"></span>
-    <button id="logoutBtn" class="btn light hidden" onclick="logout()">تسجيل الخروج</button>
-    <button id="loginBtn" class="btn light" onclick="showAuth('login')">دخول / إنشاء حساب</button>
-  </div>
-</header>
-
-<main>
-  <div id="cloudStatus" class="notice" style="margin-bottom:14px">جارٍ الاتصال بخدمات المنصة السحابية...</div>
-
-  <!-- نافذة تسجيل الدخول / إنشاء حساب -->
-  <section id="authView" class="auth hidden">
-    <div class="panel">
-      <h2 id="authTitle">إنشاء حساب جديد</h2>
-      <div class="notice">التسجيل الذاتي ينشئ حساب متدرب. يستطيع مسؤول المنصة ترقية أي حساب إلى مدرب أو مسؤول من قسم المستخدمين.</div>
-      <form id="authForm" class="grid" style="margin-top:16px">
-        <div class="field full"><label>الاسم الكامل</label><input name="name" required placeholder="الاسم كما سيظهر في المنصة والشهادات"></div>
-        <div class="field full"><label>البريد الإلكتروني</label><input name="email" type="email" required placeholder="name@example.com"></div>
-        <div class="field full"><label>كلمة المرور</label><input name="password" type="password" minlength="6" required placeholder="6 أحرف على الأقل"></div>
-        <div class="field full"><button class="btn" id="authSubmit">إنشاء الحساب</button></div>
-      </form>
-      <div style="margin-top:14px;border-top:1px solid var(--line);padding-top:14px">
-        <button type="button" class="btn ghost" style="width:100%" id="googleLoginBtn">المتابعة باستخدام Google</button>
-      </div>
-      <p class="muted" style="margin-top:12px">
-        لديك حساب؟ <span class="link" onclick="showAuth('login')">تسجيل الدخول</span>　|　
-        <span class="link" onclick="showPublic()">العودة للواجهة</span>
-      </p>
-    </div>
-  </section>
-
-  <!-- الواجهة العامة -->
-  <section id="publicView">
-    <div class="hero">
-      <div>
-        <h2>تعلم، تدرّب، واصنع مستقبلك</h2>
-        <p>بيئة رقمية تجمع الدورات التدريبية، الفصول المباشرة، المحتوى التعليمي، الاختبارات، الأنشطة والشهادات في تجربة واحدة متوافقة مع الكمبيوتر والهاتف والتابلت.</p>
-        <div class="row" style="margin-top:17px">
-          <button class="btn" onclick="showAuth('register')">ابدأ الآن – إنشاء حساب</button>
-          <button class="btn ghost" onclick="showAuth('login')">تسجيل الدخول</button>
-        </div>
-      </div>
-      <div class="symbol" aria-hidden="true"><span>Edu</span><small>TRAINING</small></div>
-    </div>
-    <div class="panel">
-      <h2>استكشف بيئة التدريب</h2>
-      <div class="cards">
-        <div class="course"><div class="course-top"><span class="course-mark">01</span></div><div class="course-body"><h3>الدورات التدريبية</h3><p class="muted">برامج منظمة ووحدات ودروس ومصادر تعلم.</p></div></div>
-        <div class="course"><div class="course-top"><span class="course-mark">02</span></div><div class="course-body"><h3>التدريب المباشر</h3><p class="muted">روابط Google Meet وMicrosoft Teams ومواعيد الجلسات.</p></div></div>
-        <div class="course"><div class="course-top"><span class="course-mark">03</span></div><div class="course-body"><h3>الاختبارات والتقييم</h3><p class="muted">اختبارات إلكترونية ونتائج وتغذية راجعة.</p></div></div>
-        <div class="course"><div class="course-top"><span class="course-mark">04</span></div><div class="course-body"><h3>الأنشطة والتكليفات</h3><p class="muted">مهام تدريبية وتسليم أعمال ومناقشات.</p></div></div>
-        <div class="course"><div class="course-top"><span class="course-mark">05</span></div><div class="course-body"><h3>الشهادات</h3><p class="muted">متابعة الإنجاز وسجل الشهادات وطباعتها.</p></div></div>
-        <div class="course"><div class="course-top"><span class="course-mark">06</span></div><div class="course-body"><h3>متابعة الأداء</h3><p class="muted">لوحات تقدم وإحصاءات للمتدرب والمدرب.</p></div></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- واجهة المنصة بعد تسجيل الدخول -->
-  <section id="appView" class="hidden">
-    <div class="layout">
-      <aside class="side" id="sideNav">
-        <button class="navbtn active" data-view="dashboard">01 · لوحة التحكم</button>
-        <button class="navbtn" data-view="courses">02 · الدورات</button>
-        <button class="navbtn" data-view="live">03 · التدريب المباشر</button>
-        <button class="navbtn" data-view="content">04 · المحتوى التدريبي</button>
-        <button class="navbtn" data-view="quizzes">05 · الاختبارات</button>
-        <button class="navbtn" data-view="activities">06 · الأنشطة والتكليفات</button>
-        <button class="navbtn" data-view="users">07 · المستخدمون</button>
-        <button class="navbtn" data-view="certificates">08 · الشهادات والإنجاز</button>
-      </aside>
-
-      <div class="content">
-        <!-- 01 لوحة التحكم -->
-        <section class="appPage" id="dashboard">
-          <div class="panel">
-            <div class="row" style="justify-content:space-between;margin-bottom:12px">
-              <h2 id="welcome" style="margin:0">لوحة التحكم</h2>
-              <div class="row">
-                <button type="button" class="btn green small trainerOnly" id="seedDemoBtn">إضافة بيانات تجريبية متكاملة</button>
-                <button type="button" class="btn ghost small" id="reloadBtn">تحديث البيانات</button>
-              </div>
-            </div>
-            <div class="stats">
-              <div class="stat"><b id="nCourses">0</b><span>الدورات</span></div>
-              <div class="stat"><b id="nSessions">0</b><span>الجلسات المباشرة</span></div>
-              <div class="stat"><b id="nContent">0</b><span>المحتوى التدريبي</span></div>
-              <div class="stat"><b id="nQuizzes">0</b><span>الاختبارات</span></div>
-              <div class="stat"><b id="nActivities">0</b><span>الأنشطة والتكليفات</span></div>
-              <div class="stat"><b id="nCertificates">0</b><span>الشهادات</span></div>
-              <div class="stat"><b id="nUsers">0</b><span>المستخدمون</span></div>
-              <div class="stat"><b id="nSubmissions">0</b><span>تسليمات الأنشطة</span></div>
-            </div>
-          </div>
-
-          <div class="panel">
-            <h2>حالة الاتصال والمزامنة السحابية</h2>
-            <div id="syncAlert" class="notice ok">أنت متصل بقاعدة بيانات EduTrain Pro السحابية.</div>
-            <div id="firestoreHelp" class="hidden" style="margin-top:12px">
-              <div class="notice err">
-                <b>تنبيه إعدادات قاعدة البيانات (Firestore):</b> ظهر رفض في الصلاحيات أو أن قاعدة البيانات غير مهيأة بعد. انسخ القواعد التالية وضعها في <b>Firebase Console &gt; Firestore Database &gt; Rules</b> ثم اضغط Publish:
-              </div>
-              <pre class="rules">rules_version = '2';
-service cloud.firestore {
-  match /databases/{database}/documents {
-    function signedIn() { return request.auth != null; }
-    function userRole() {
-      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role;
-    }
-    function isStaff() { return signedIn() && (userRole() == 'مدرب' || userRole() == 'admin'); }
-    function isAdmin() { return signedIn() && userRole() == 'admin'; }
-
-    match /users/{userId} {
-      allow read: if signedIn();
-      allow create: if signedIn() && request.auth.uid == userId;
-      allow update: if isAdmin() || (signedIn() && request.auth.uid == userId && request.resource.data.role == resource.data.role);
-      allow delete: if isAdmin();
-    }
-    match /courses/{id} { allow read: if signedIn(); allow write: if isStaff(); }
-    match /live/{id} { allow read: if signedIn(); allow write: if isStaff(); }
-    match /content/{id} { allow read: if signedIn(); allow write: if isStaff(); }
-    match /quizzes/{id} { allow read: if signedIn(); allow write: if isStaff(); }
-    match /activities/{id} { allow read: if signedIn(); allow write: if isStaff(); }
-    match /submissions/{id} { allow read, create: if signedIn(); allow update, delete: if isStaff(); }
-    match /quiz_results/{id} { allow read, create: if signedIn(); allow update, delete: if isStaff(); }
-    match /certificates/{id} { allow read: if true; allow write: if isAdmin(); }
-  }
-}</pre>
-            </div>
-          </div>
-
-          <div class="panel">
-            <h2>الدورات المتاحة</h2>
-            <div id="dashCourses" class="cards"></div>
-          </div>
-        </section>
-
-        <!-- 02 الدورات -->
-        <section class="appPage hidden" id="courses">
-          <div class="panel">
-            <h2>الدورات التدريبية</h2>
-            <form id="courseForm" class="grid trainerOnly" style="margin-bottom:18px">
-              <div class="field"><label>اسم الدورة</label><input name="title" required placeholder="مثال: مهارات الذكاء الاصطناعي في التعليم"></div>
-              <div class="field"><label>التخصص / المجال</label><input name="category" placeholder="مثال: تكنولوجيا التعليم"></div>
-              <div class="field"><label>وصف مختصر</label><input name="description" placeholder="أهداف الدورة ومخرجاتها"></div>
-              <div class="field"><label>المدرب</label><input name="trainer" placeholder="اسم المدرب"></div>
-              <div class="field full"><button class="btn">إضافة دورة</button></div>
-            </form>
-            <div id="courseList" class="cards"></div>
-          </div>
-        </section>
-
-        <!-- 03 التدريب المباشر -->
-        <section class="appPage hidden" id="live">
-          <div class="panel">
-            <h2>منصة التدريب المباشر</h2>
-            <form id="liveForm" class="grid trainerOnly" style="margin-bottom:18px">
-              <div class="field"><label>عنوان الجلسة</label><input name="title" required></div>
-              <div class="field"><label>الدورة المرتبطة</label><input name="course" placeholder="اسم الدورة"></div>
-              <div class="field"><label>المنصة</label><select name="platform"><option>Google Meet</option><option>Microsoft Teams</option><option>Zoom</option></select></div>
-              <div class="field"><label>تاريخ ووقت الجلسة</label><input type="datetime-local" name="date"></div>
-              <div class="field full"><label>رابط الاجتماع</label><input type="url" name="url" placeholder="https://..." required></div>
-              <div class="field full"><button class="btn">إضافة جلسة مباشرة</button></div>
-            </form>
-            <div id="liveList"></div>
-          </div>
-        </section>
-
-        <!-- 04 المحتوى التدريبي -->
-        <section class="appPage hidden" id="content">
-          <div class="panel">
-            <h2>إدارة المحتوى التدريبي</h2>
-            <form id="contentForm" class="grid trainerOnly" style="margin-bottom:18px">
-              <div class="field"><label>عنوان المحتوى / الدرس</label><input name="title" required></div>
-              <div class="field"><label>الدورة</label><input name="course"></div>
-              <div class="field"><label>نوع المحتوى</label><select name="type"><option>رابط فيديو</option><option>ملف أو عرض تقديمي</option><option>رابط خارجي</option><option>نص تعليمي</option></select></div>
-              <div class="field"><label>الرابط (اختياري)</label><input name="url" type="url" placeholder="https://..."></div>
-              <div class="field full"><label>وصف / محتوى الدرس</label><textarea name="body" placeholder="اكتب شرح الدرس أو ملخصه هنا..."></textarea></div>
-              <div class="field full"><button class="btn">نشر المحتوى</button></div>
-            </form>
-            <div id="contentList"></div>
-          </div>
-        </section>
-
-        <!-- 05 الاختبارات -->
-        <section class="appPage hidden" id="quizzes">
-          <div class="panel">
-            <h2>الاختبارات الإلكترونية</h2>
-            <form id="quizForm" class="grid trainerOnly" style="margin-bottom:18px">
-              <div class="field"><label>عنوان الاختبار</label><input name="title" required></div>
-              <div class="field"><label>السؤال</label><input name="question" required></div>
-              <div class="field"><label>الاختيار الأول</label><input name="a" required></div>
-              <div class="field"><label>الاختيار الثاني</label><input name="b" required></div>
-              <div class="field"><label>الاختيار الثالث (اختياري)</label><input name="c"></div>
-              <div class="field"><label>الإجابة الصحيحة</label><select name="answer"><option value="a">الاختيار الأول</option><option value="b">الاختيار الثاني</option><option value="c">الاختيار الثالث</option></select></div>
-              <div class="field full"><button class="btn">إنشاء سؤال اختبار</button></div>
-            </form>
-            <div id="quizList"></div>
-          </div>
-        </section>
-
-        <!-- 06 الأنشطة والتكليفات -->
-        <section class="appPage hidden" id="activities">
-          <div class="panel">
-            <h2>الأنشطة والتكليفات</h2>
-            <form id="activityForm" class="grid trainerOnly" style="margin-bottom:18px">
-              <div class="field"><label>عنوان النشاط</label><input name="title" required></div>
-              <div class="field"><label>الدورة</label><input name="course"></div>
-              <div class="field full"><label>التعليمات</label><textarea name="instructions" required placeholder="اشرح المطلوب من المتدرب وكيفية التسليم"></textarea></div>
-              <div class="field full"><button class="btn">نشر النشاط</button></div>
-            </form>
-            <div id="activityList"></div>
-          </div>
-        </section>
-
-        <!-- 07 المستخدمون -->
-        <section class="appPage hidden" id="users">
-          <div class="panel">
-            <h2>إدارة المستخدمين</h2>
-            <p class="muted">يعرض حسابات المنصة المسجلة في قاعدة البيانات السحابية ويتيح للمسؤول تعديل الصلاحيات.</p>
-            <div id="userList"></div>
-          </div>
-        </section>
-
-        <!-- 08 الشهادات والإنجاز -->
-        <section class="appPage hidden" id="certificates">
-          <div class="panel adminOnly">
-            <h2>إصدار شهادة تدريبية</h2>
-            <div class="notice ok">يمكن للمسؤول إصدار شهادة لأي متدرب بعد إتمام متطلبات الدورة، وتُحفظ في قاعدة البيانات برقم تحقق فريد قابل للطباعة.</div>
-            <form id="certificateForm" class="grid" style="margin-top:15px">
-              <div class="field"><label>المتدرب</label><select name="userUid" id="certificateUser" required><option value="">اختر المتدرب</option></select></div>
-              <div class="field"><label>اسم الدورة / البرنامج</label><input name="courseTitle" required placeholder="اسم الدورة كما سيظهر بالشهادة"></div>
-              <div class="field"><label>تاريخ الإصدار</label><input name="issueDate" type="date" required></div>
-              <div class="field"><label>اسم المدرب / الجهة</label><input name="trainer" placeholder="اسم المدرب أو الجهة"></div>
-              <div class="field full"><label>ملاحظة (اختياري)</label><input name="note" placeholder="مثلاً: اجتاز متطلبات البرنامج بنجاح"></div>
-              <div class="field full"><button class="btn">إصدار الشهادة وحفظها</button></div>
-            </form>
-          </div>
-          <div class="panel">
-            <h2>سجل الشهادات</h2>
-            <div id="certificateList"></div>
-          </div>
-          <div class="panel">
-            <h2>التحقق من شهادة</h2>
-            <form id="verifyForm" class="row">
-              <input name="code" required placeholder="أدخل رقم التحقق الموجود على الشهادة (مثل EDU-...)" style="flex:1;min-width:200px">
-              <button class="btn">تحقق</button>
-            </form>
-            <div id="verifyResult" style="margin-top:12px"></div>
-          </div>
-        </section>
-      </div>
-    </div>
-  </section>
-</main>
-
-<footer class="footer">
+<header><div class="brand"><div class="logo" aria-label="EduTrain Pro">EP</div><div><h1>EduTrain Pro</h1><p>منظومة التدريب والتعلم الإلكتروني الذكي</p></div></div><div class="header-actions"><span id="userLabel" class="userchip"></span><button id="logoutBtn" class="btn light hidden" onclick="logout()">تسجيل الخروج</button><button id="loginBtn" class="btn light" onclick="showAuth('login')">دخول / إنشاء حساب</button></div></header>
+<main><div id="cloudStatus" class="notice" style="margin-bottom:14px">جارٍ الاتصال بخدمات المنصة السحابية...</div>
+<section id="authView" class="auth hidden"><div class="panel"><h2 id="authTitle">إنشاء حساب جديد</h2><div class="notice">التسجيل الذاتي ينشئ حساب متدرب. يستطيع مسؤول المنصة تغيير الصلاحيات إلى مدرب من قسم المستخدمين.</div><form id="authForm" class="grid" style="margin-top:16px"><div class="field full"><label>الاسم الكامل</label><input name="name" required placeholder="الاسم كما سيظهر في المنصة"></div><div class="field full"><label>البريد الإلكتروني</label><input name="email" type="email" required></div><div class="field"><label>كلمة المرور</label><input name="password" type="password" minlength="6" required></div><div class="field"><label>نوع الحساب</label><select name="role"><option value="متدرب">متدرب</option></select></div><div class="field full"><button class="btn" id="authSubmit">إنشاء الحساب</button></div></form><div style="margin-top:14px;border-top:1px solid var(--line);padding-top:14px"><button type="button" class="btn ghost" style="width:100%" id="googleLoginBtn">المتابعة باستخدام Google</button></div><p class="muted">لديك حساب؟ <span class="link" onclick="showAuth('login')">تسجيل الدخول</span>　|　<span class="link" onclick="showPublic()">العودة للواجهة</span></p></div></section>
+<section id="publicView"><div class="hero"><div><h2>تعلم، تدرّب، واصنع مستقبلك</h2><p>بيئة رقمية تجمع الدورات التدريبية، الفصول المباشرة، المحتوى التعليمي، الاختبارات، الأنشطة والشهادات في تجربة واحدة متوافقة مع الكمبيوتر والهاتف والتابلت.</p><div class="row" style="margin-top:17px"><button class="btn" onclick="showAuth('register')">ابدأ الآن – إنشاء حساب</button><button class="btn ghost" onclick="showAuth('login')">تسجيل الدخول</button></div></div><div class="symbol" aria-hidden="true"><span>Edu</span><small>TRAINING</small></div></div>
+<div class="panel"><h2>استكشف بيئة التدريب</h2><div class="cards">
+<div class="course"><div class="course-top"><span class="course-mark">01</span></div><div class="course-body"><h3>الدورات التدريبية</h3><p class="muted">برامج منظمة ووحدات ودروس ومصادر تعلم.</p></div></div>
+<div class="course"><div class="course-top"><span class="course-mark">02</span></div><div class="course-body"><h3>التدريب المباشر</h3><p class="muted">روابط Google Meet وMicrosoft Teams ومواعيد الجلسات.</p></div></div>
+<div class="course"><div class="course-top"><span class="course-mark">03</span></div><div class="course-body"><h3>الاختبارات والتقييم</h3><p class="muted">اختبارات إلكترونية ونتائج وتغذية راجعة.</p></div></div>
+<div class="course"><div class="course-top"><span class="course-mark">04</span></div><div class="course-body"><h3>الأنشطة والتكليفات</h3><p class="muted">مهام تدريبية وتسليم أعمال ومناقشات.</p></div></div>
+<div class="course"><div class="course-top"><span class="course-mark">05</span></div><div class="course-body"><h3>الشهادات</h3><p class="muted">متابعة الإنجاز وسجل الشهادات.</p></div></div>
+<div class="course"><div class="course-top"><span class="course-mark">06</span></div><div class="course-body"><h3>متابعة الأداء</h3><p class="muted">لوحات تقدم وإحصاءات للمتدرب والمدرب.</p></div></div>
+</div></div></section>
+<section id="appView" class="hidden"><div class="layout"><aside class="side" id="sideNav">
+<button class="navbtn active" data-view="dashboard">01 · لوحة التحكم</button><button class="navbtn" data-view="courses">02 · الدورات</button><button class="navbtn" data-view="live">03 · التدريب المباشر</button><button class="navbtn" data-view="content">04 · المحتوى التدريبي</button><button class="navbtn" data-view="quizzes">05 · الاختبارات</button><button class="navbtn" data-view="activities">06 · الأنشطة والتكليفات</button><button class="navbtn" data-view="users">07 · المستخدمون</button><button class="navbtn" data-view="certificates">08 · الشهادات والإنجاز</button>
+</aside><div class="content">
+<section class="appPage" id="dashboard"><div class="panel"><h2 id="welcome">لوحة التحكم</h2><div class="stats"><div class="stat"><b id="nCourses">0</b><span>الدورات</span></div><div class="stat"><b id="nUsers">0</b><span>المستخدمون المسجلون</span></div><div class="stat"><b id="nSessions">0</b><span>الجلسات المباشرة</span></div><div class="stat"><b id="nQuizzes">0</b><span>الاختبارات</span></div></div></div><div class="panel"><h2>مرحباً بك في EduTrain Pro</h2><p class="muted">ابدأ باستكشاف الدورات، أو أنشئ برنامجاً تدريبياً إذا كان حسابك مدرباً. يمكنك إضافة روابط الاجتماعات ومحتوى الدروس والاختبارات والأنشطة.</p><div class="notice ok">أنت متصل بقاعدة بيانات EduTrain Pro السحابية. تُحفظ بيانات الدورات والأنشطة على Firebase وفق صلاحيات حسابك.</div></div><div class="panel"><h2>الدورات المتاحة</h2><div id="dashCourses" class="cards"></div></div></section>
+<section class="appPage hidden" id="courses"><div class="panel"><h2>الدورات التدريبية</h2><form id="courseForm" class="grid trainerOnly"><div class="field"><label>اسم الدورة</label><input name="title" required></div><div class="field"><label>التخصص / المجال</label><input name="category" placeholder="مثال: تكنولوجيا التعليم"></div><div class="field"><label>وصف مختصر</label><input name="description"></div><div class="field"><label>المدرب</label><input name="trainer"></div><div class="field full"><button class="btn">إضافة دورة</button></div></form><div id="courseList" class="cards"></div></div></section>
+<section class="appPage hidden" id="live"><div class="panel"><h2>منصة التدريب المباشر</h2><form id="liveForm" class="grid trainerOnly"><div class="field"><label>عنوان الجلسة</label><input name="title" required></div><div class="field"><label>الدورة المرتبطة</label><input name="course"></div><div class="field"><label>المنصة</label><select name="platform"><option>Google Meet</option><option>Microsoft Teams</option></select></div><div class="field"><label>تاريخ ووقت الجلسة</label><input type="datetime-local" name="date"></div><div class="field full"><label>رابط الاجتماع</label><input type="url" name="url" placeholder="https://..." required></div><div class="field full"><button class="btn">إضافة جلسة مباشرة</button></div></form><div id="liveList"></div></div></section>
+<section class="appPage hidden" id="content"><div class="panel"><h2>إدارة المحتوى التدريبي</h2><form id="contentForm" class="grid trainerOnly"><div class="field"><label>عنوان المحتوى / الدرس</label><input name="title" required></div><div class="field"><label>الدورة</label><input name="course"></div><div class="field"><label>نوع المحتوى</label><select name="type"><option>رابط فيديو</option><option>ملف أو عرض تقديمي</option><option>رابط خارجي</option><option>نص تعليمي</option></select></div><div class="field"><label>الرابط (اختياري)</label><input name="url" type="url" placeholder="https://..."></div><div class="field full"><label>وصف / محتوى الدرس</label><textarea name="body"></textarea></div><div class="field full"><button class="btn">نشر المحتوى</button></div></form><div id="contentList"></div></div></section>
+<section class="appPage hidden" id="quizzes"><div class="panel"><h2>الاختبارات الإلكترونية</h2><form id="quizForm" class="grid trainerOnly"><div class="field"><label>عنوان الاختبار</label><input name="title" required></div><div class="field"><label>السؤال</label><input name="question" required></div><div class="field"><label>الاختيار الأول</label><input name="a" required></div><div class="field"><label>الاختيار الثاني</label><input name="b" required></div><div class="field"><label>الاختيار الثالث</label><input name="c"></div><div class="field"><label>الإجابة الصحيحة</label><select name="answer"><option value="a">الاختيار الأول</option><option value="b">الاختيار الثاني</option><option value="c">الاختيار الثالث</option></select></div><div class="field full"><button class="btn">إنشاء سؤال اختبار</button></div></form><div id="quizList"></div></div></section>
+<section class="appPage hidden" id="activities"><div class="panel"><h2>الأنشطة والتكليفات</h2><form id="activityForm" class="grid trainerOnly"><div class="field"><label>عنوان النشاط</label><input name="title" required></div><div class="field"><label>الدورة</label><input name="course"></div><div class="field full"><label>التعليمات</label><textarea name="instructions"></textarea></div><div class="field full"><button class="btn">نشر النشاط</button></div></form><div id="activityList"></div></div></section>
+<section class="appPage hidden" id="users"><div class="panel"><h2>إدارة المستخدمين</h2><p class="muted">يعرض حسابات المنصة المسجلة في قاعدة البيانات السحابية.</p><div id="userList"></div></div></section>
+<section class="appPage hidden" id="certificates">
+<div class="panel"><h2>إصدار شهادة تدريبية</h2><div class="notice ok">يمكن للمسؤول إصدار شهادة للمتدرب بعد التأكد من إتمام متطلبات الدورة. تُحفظ الشهادة في قاعدة البيانات السحابية ويُنشأ لها رقم تحقق فريد.</div>
+<form id="certificateForm" class="grid adminOnly" style="margin-top:15px"><div class="field"><label>المتدرب</label><select name="userUid" id="certificateUser" required><option value="">اختر المتدرب</option></select></div><div class="field"><label>اسم الدورة / البرنامج</label><input name="courseTitle" required placeholder="اسم الدورة كما سيظهر بالشهادة"></div><div class="field"><label>تاريخ الإصدار</label><input name="issueDate" type="date" required></div><div class="field"><label>اسم المدرب / الجهة</label><input name="trainer" placeholder="اسم المدرب أو الجهة"></div><div class="field full"><label>ملاحظة (اختياري)</label><input name="note" placeholder="مثلاً: اجتاز متطلبات البرنامج بنجاح"></div><div class="field full"><button class="btn">إصدار الشهادة وحفظها</button></div></form>
+</div><div class="panel"><h2>سجل الشهادات</h2><div id="certificateList"></div></div>
+<div class="panel"><h2>التحقق من شهادة</h2><form id="verifyForm" class="row"><input name="code" required placeholder="أدخل رقم التحقق الموجود على الشهادة" style="flex:1;min-width:200px"><button class="btn">تحقق</button></form><div id="verifyResult" style="margin-top:12px"></div></div>
+</section>
+</div></div></section>
+</main><footer class="footer">
   <div style="font-weight:bold;color:#183b70;font-size:14px">EduTrain Pro · منظومة التدريب والتعلم الإلكتروني الذكي</div>
-  <div style="margin-top:6px;color:#1769c2;font-weight:bold;font-size:15px">تطوير د. محمد جابر شرابي</div>
-  <div style="margin-top:3px;color:#66788e">خبير تكنولوجيا التعليم والتدريب الإلكتروني</div>
-</footer>
-
+  <div style="margin-top:9px;color:#1769c2;font-weight:bold;font-size:15px">تطوير د. محمد جابر شرابي</div>
+  <div style="margin-top:4px;color:#66788e">خبير تكنولوجيا التعليم والتدريب الإلكتروني</div>
+<div style="margin-top:7px">تطوير د. محمد جابر شرابي – خبير تكنولوجيا التعليم والتدريب الإلكتروني</div></footer>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
 import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, sendPasswordResetEmail, updateProfile, GoogleAuthProvider, signInWithPopup } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
 import { getFirestore, collection, doc, setDoc, getDoc, getDocs, addDoc, deleteDoc, query, orderBy, serverTimestamp, updateDoc } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
-
-const firebaseConfig = {
-  apiKey: "AIzaSyBvSBo0INnztlxuLMOdjq5ht3gzSQbfJOc",
-  authDomain: "edutrain-pro.firebaseapp.com",
-  projectId: "edutrain-pro",
-  storageBucket: "edutrain-pro.firebasestorage.app",
-  messagingSenderId: "277552520753",
-  appId: "1:277552520753:web:c230173c1f5e75e0043f10"
-};
-
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
-
-let current = null;
-let profile = null;
-let authMode = 'register';
-let loadErrors = [];
-let cache = {
-  courses: [],
-  live: [],
-  content: [],
-  quizzes: [],
-  activities: [],
-  submissions: [],
-  quiz_results: [],
-  users: [],
-  certificates: []
-};
-
-const $ = id => document.getElementById(id);
-const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-
-function status(msg, type = 'info') {
-  const el = $('cloudStatus');
-  if (!el) return;
-  el.textContent = msg;
-  el.className = 'notice' + (type === 'ok' ? ' ok' : type === 'err' ? ' err' : '');
+const firebaseConfig={apiKey:"AIzaSyBvSBo0INnztlxuLMOdjq5ht3gzSQbfJOc",authDomain:"edutrain-pro.firebaseapp.com",projectId:"edutrain-pro",storageBucket:"edutrain-pro.firebasestorage.app",messagingSenderId:"277552520753",appId:"1:277552520753:web:c230173c1f5e75e0043f10"};
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
+let current=null,profile=null,authMode='register',cache={courses:[],live:[],content:[],quizzes:[],activities:[],users:[],certificates:[]};
+const $=id=>document.getElementById(id), status=(msg,ok=false)=>{const el=$('cloudStatus');if(el){el.textContent=msg;el.className='notice'+(ok?' ok':'')}};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function showAuth(mode){authMode=mode;$('publicView').classList.add('hidden');$('appView').classList.add('hidden');$('authView').classList.remove('hidden');$('authTitle').textContent=mode==='register'?'إنشاء حساب جديد':'تسجيل الدخول';$('authSubmit').textContent=mode==='register'?'إنشاء الحساب':'دخول';const nameInput=$('authForm').querySelector('[name=name]');nameInput.parentElement.classList.toggle('hidden',mode==='login');nameInput.required=(mode==='register');$('authForm').querySelector('[name=role]').parentElement.classList.toggle('hidden',true);}
+function showPublic(){$('authView').classList.add('hidden');$('appView').classList.add('hidden');$('publicView').classList.remove('hidden')}
+window.showAuth=showAuth;window.showPublic=showPublic;
+window.logout=async()=>{await signOut(auth)};
+$('googleLoginBtn').addEventListener('click',async()=>{const b=$('googleLoginBtn');b.disabled=true;try{const provider=new GoogleAuthProvider();provider.setCustomParameters({prompt:'select_account'});await signInWithPopup(auth,provider);}catch(e){alert(errMsg(e))}finally{b.disabled=false}});
+function showView(id){document.querySelectorAll('.appPage').forEach(x=>x.classList.toggle('hidden',x.id!==id));document.querySelectorAll('.navbtn').forEach(x=>x.classList.toggle('active',x.dataset.view===id))}
+$('sideNav').addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(b)showView(b.dataset.view)});
+function errMsg(e){const m={ 'auth/email-already-in-use':'هذا البريد مسجل بالفعل.','auth/invalid-email':'صيغة البريد الإلكتروني غير صحيحة.','auth/weak-password':'كلمة المرور يجب ألا تقل عن 6 أحرف.','auth/invalid-credential':'البريد الإلكتروني أو كلمة المرور غير صحيحة.','auth/network-request-failed':'تعذر الاتصال بالإنترنت.','permission-denied':'رفضت قواعد أمان Firebase العملية. يجب نشر قواعد Firestore الصحيحة.'};return m[e.code]||e.message||'حدث خطأ غير متوقع.'}
+$('authForm').addEventListener('submit',async e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));const btn=$('authSubmit');btn.disabled=true;try{if(authMode==='register'){const cred=await createUserWithEmailAndPassword(auth,f.email.trim(),f.password);await updateProfile(cred.user,{displayName:f.name.trim()});await setDoc(doc(db,'users',cred.user.uid),{uid:cred.user.uid,name:f.name.trim(),email:f.email.trim().toLowerCase(),role:'متدرب',createdAt:serverTimestamp()});}else{await signInWithEmailAndPassword(auth,f.email.trim(),f.password)}e.target.reset()}catch(err){console.error('EduTrain authentication error:',err);status('فشل تسجيل الدخول: '+errMsg(err));alert('تعذر إتمام العملية: '+errMsg(err))}finally{btn.disabled=false}});
+// Optional password reset via prompt from login view
+const reset=document.createElement('p');reset.className='muted';reset.innerHTML='<span class="link" id="resetPass">نسيت كلمة المرور؟ إرسال رابط استعادة</span>'; $('authForm').after(reset);$('resetPass').onclick=async()=>{const email=$('authForm').elements.email.value.trim();if(!email)return alert('اكتب بريدك الإلكتروني أولاً.');try{await sendPasswordResetEmail(auth,email);alert('تم إرسال رابط استعادة كلمة المرور إلى بريدك.')}catch(e){alert(errMsg(e))}};
+async function loadCollection(key){const snap=await getDocs(query(collection(db,key),orderBy('createdAt','desc'))).catch(async()=>await getDocs(collection(db,key)));cache[key]=snap.docs.map(d=>({id:d.id,...d.data()}));}
+async function loadAll(){for(const k of ['courses','live','content','quizzes','activities','certificates'])await loadCollection(k);if(profile?.role==='admin')await loadCollection('users');else cache.users=[];render()}
+async function addForm(id,key){$(id).addEventListener('submit',async e=>{e.preventDefault();if(!current||!['مدرب','admin'].includes(profile?.role)){alert('هذه الوظيفة متاحة لحسابات المدربين فقط.');return}const f=Object.fromEntries(new FormData(e.target));try{await addDoc(collection(db,key),{...f,ownerUid:current.uid,ownerName:profile.name,createdAt:serverTimestamp()});e.target.reset();await loadCollection(key);render();alert('تم الحفظ في قاعدة البيانات السحابية.')}catch(err){alert(errMsg(err))}})}
+for(const [id,key] of [['courseForm','courses'],['liveForm','live'],['contentForm','content'],['quizForm','quizzes'],['activityForm','activities']])addForm(id,key);
+$('certificateForm').addEventListener('submit',async e=>{e.preventDefault();if(profile?.role!=='admin')return alert('إصدار الشهادات متاح لمسؤول المنصة فقط.');const f=Object.fromEntries(new FormData(e.target));const trainee=cache.users.find(u=>(u.uid||u.id)===f.userUid);if(!trainee)return alert('لم يتم العثور على حساب المتدرب.');const code='EDU-'+Date.now().toString(36).toUpperCase()+'-'+Math.random().toString(36).slice(2,7).toUpperCase();try{await addDoc(collection(db,'certificates'),{code,userUid:trainee.uid||trainee.id,traineeName:trainee.name||trainee.email,traineeEmail:trainee.email||'',courseTitle:f.courseTitle,issueDate:f.issueDate,trainer:f.trainer||profile.name||'',note:f.note||'',issuedBy:current.uid,createdAt:serverTimestamp()});e.target.reset();await loadCollection('certificates');render();alert('تم إصدار الشهادة وحفظها بنجاح. رقم التحقق: '+code)}catch(err){alert('تعذر إصدار الشهادة: '+errMsg(err))}});
+$('verifyForm').addEventListener('submit',e=>{e.preventDefault();const code=new FormData(e.target).get('code').trim().toUpperCase();const cert=cache.certificates.find(x=>(x.code||'').toUpperCase()===code);$('verifyResult').innerHTML=cert?'<div class="notice ok"><b>شهادة صحيحة ومسجلة في EduTrain Pro</b><br>المتدرب: '+esc(cert.traineeName)+'<br>الدورة: '+esc(cert.courseTitle)+'<br>تاريخ الإصدار: '+esc(cert.issueDate)+'<br>رقم التحقق: '+esc(cert.code)+'</div>':'<div class="notice">لم يتم العثور على شهادة بهذا الرقم ضمن السجل المحمّل.</div>'});
+window.printCertificate=id=>{const c=cache.certificates.find(x=>x.id===id);if(!c)return;const w=window.open('','_blank');if(!w)return alert('اسمح بالنوافذ المنبثقة لطباعة الشهادة.');w.document.write('<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>شهادة تدريب</title><style>body{font-family:Tahoma,Arial;padding:35px;color:#17365f}.cert{border:8px double #2b70b8;padding:55px;text-align:center;min-height:440px}h1{font-size:38px;color:#174d87}h2{font-size:28px}p{font-size:20px;line-height:2}.code{margin-top:35px;font-size:14px;color:#555}</style><div class="cert"><h1>EduTrain Pro</h1><h2>شهادة إتمام برنامج تدريبي</h2><p>تشهد منظومة EduTrain Pro بأن</p><h2>'+esc(c.traineeName)+'</h2><p>قد أتم/أتمت البرنامج التدريبي</p><h2>'+esc(c.courseTitle)+'</h2><p>وذلك بتاريخ '+esc(c.issueDate)+'</p><p>المدرب / الجهة: '+esc(c.trainer||'EduTrain Pro')+'</p><div class="code">رقم التحقق: '+esc(c.code)+'</div></div><script>window.onload=()=>window.print()<\/script></html>');w.document.close()};
+window.changeRole=async(uid,role)=>{if(profile?.role!=='admin')return alert('هذه الصلاحية للمسؤول فقط.');if(!['متدرب','مدرب','admin'].includes(role))return;try{await updateDoc(doc(db,'users',uid),{role});await loadCollection('users');render();alert('تم تحديث صلاحية المستخدم.')}catch(e){alert(errMsg(e))}};
+window.removeItem=async(key,id)=>{if(!confirm('هل تريد حذف هذا العنصر؟'))return;try{await deleteDoc(doc(db,key,id));await loadCollection(key);render()}catch(e){alert(errMsg(e))}};
+function cardList(items,fn){return items.length?items.map(fn).join(''):'<div class="empty">لا توجد عناصر مضافة حتى الآن.</div>'}
+function render(){ $('nCourses').textContent=cache.courses.length;$('nUsers').textContent=cache.users.length;$('nSessions').textContent=cache.live.length;$('nQuizzes').textContent=cache.quizzes.length;
+const canManage=['مدرب','admin'].includes(profile?.role);
+const c=cardList(cache.courses,x=>`<article class="course"><div class="course-top"><span class="course-mark">ED</span></div><div class="course-body"><span class="pill">${esc(x.category||'دورة تدريبية')}</span><h3>${esc(x.title)}</h3><p class="muted">${esc(x.description||'')}</p><p class="muted">المدرب: ${esc(x.trainer||x.ownerName||'')}</p>${canManage?`<button class="btn red small" onclick="removeItem('courses','${x.id}')">حذف</button>`:''}</div></article>`);
+$('courseList').innerHTML=c;$('dashCourses').innerHTML=c;
+$('liveList').innerHTML=cardList(cache.live,x=>`<div class="panel"><h3>${esc(x.title)}</h3><p class="muted">${esc(x.platform)} · ${esc(x.date)} · ${esc(x.course)}</p><div class="row"><a class="btn" href="${esc(x.url)}" target="_blank" rel="noopener">الانضمام للاجتماع</a>${canManage?`<button class="btn red small" onclick="removeItem('live','${x.id}')">حذف</button>`:''}</div></div>`);
+$('contentList').innerHTML=cardList(cache.content,x=>`<div class="panel"><h3>${esc(x.title)}</h3><span class="pill">${esc(x.type)}</span><p class="muted">${esc(x.course)}</p><p style="white-space:pre-wrap;line-height:1.8">${esc(x.body)}</p>${x.url?`<a class="link" href="${esc(x.url)}" target="_blank" rel="noopener">فتح المصدر</a>`:''}${canManage?` <button class="btn red small" onclick="removeItem('content','${x.id}')">حذف</button>`:''}</div>`);
+$('quizList').innerHTML=cardList(cache.quizzes,x=>`<div class="panel"><h3>${esc(x.title)}</h3><p><b>${esc(x.question)}</b></p><form onsubmit="return answerQuiz(event,'${x.id}')"><label class="row"><input type="radio" name="ans" value="a" required style="width:auto"> ${esc(x.a)}</label><label class="row"><input type="radio" name="ans" value="b" style="width:auto"> ${esc(x.b)}</label>${x.c?`<label class="row"><input type="radio" name="ans" value="c" style="width:auto"> ${esc(x.c)}</label>`:''}<button class="btn small" style="margin-top:10px">إرسال الإجابة</button><span id="quizResult${x.id}" class="muted"></span></form>${canManage?`<button class="btn red small" onclick="removeItem('quizzes','${x.id}')">حذف</button>`:''}</div>`);
+$('activityList').innerHTML=cardList(cache.activities,x=>`<div class="panel"><h3>${esc(x.title)}</h3><p class="muted">${esc(x.course)}</p><p style="white-space:pre-wrap">${esc(x.instructions)}</p>${canManage?`<button class="btn red small" onclick="removeItem('activities','${x.id}')">حذف</button>`:''}</div>`);
+$('userList').innerHTML=profile?.role==='admin'&&cache.users.length?'<div class="tablewrap"><table><tr><th>الاسم</th><th>البريد</th><th>الصلاحية</th></tr>'+cache.users.map(u=>`<tr><td>${esc(u.name)}</td><td>${esc(u.email)}</td><td><select onchange="changeRole('${esc(u.uid||u.id)}',this.value)"><option value="متدرب" ${u.role==='متدرب'?'selected':''}>متدرب</option><option value="مدرب" ${u.role==='مدرب'?'selected':''}>مدرب</option><option value="admin" ${u.role==='admin'?'selected':''}>مسؤول</option></select></td></tr>`).join('')+'</table></div>':'<div class="empty">قائمة المستخدمين متاحة لمسؤول المنصة.</div>';
+const traineeSelect=$('certificateUser');if(traineeSelect){const old=traineeSelect.value;traineeSelect.innerHTML='<option value="">اختر المتدرب</option>'+cache.users.filter(u=>u.role!=='admin').map(u=>`<option value="${esc(u.uid||u.id)}">${esc(u.name||u.email)} — ${esc(u.email)}</option>`).join('');traineeSelect.value=old;}
+$('certificateList').innerHTML=cardList(cache.certificates.filter(x=>profile?.role==='admin'||x.userUid===current?.uid),x=>`<div class="panel"><h3>${esc(x.courseTitle)}</h3><p>المتدرب: ${esc(x.traineeName)} · تاريخ الإصدار: ${esc(x.issueDate)}</p><p class="muted">رقم التحقق: <b>${esc(x.code)}</b></p><button class="btn small" onclick="printCertificate('${x.id}')">طباعة الشهادة</button></div>`);
+document.querySelectorAll('.trainerOnly').forEach(el=>el.classList.toggle('hidden',!canManage));document.querySelectorAll('.adminOnly').forEach(el=>el.classList.toggle('hidden',profile?.role!=='admin'));
 }
-
-function errMsg(e) {
-  const m = {
-    'auth/email-already-in-use': 'هذا البريد مسجل بالفعل.',
-    'auth/invalid-email': 'صيغة البريد الإلكتروني غير صحيحة.',
-    'auth/weak-password': 'كلمة المرور يجب ألا تقل عن 6 أحرف.',
-    'auth/invalid-credential': 'البريد الإلكتروني أو كلمة المرور غير صحيحة.',
-    'auth/network-request-failed': 'تعذر الاتصال بالإنترنت.',
-    'permission-denied': 'رفضت قواعد أمان Firestore العملية. يجب نشر قواعد Firestore الصحيحة.',
-    'failed-precondition': 'قاعدة بيانات Firestore غير مفعلة بعد في المشروع.'
-  };
-  return m[e?.code] || e?.message || 'حدث خطأ غير متوقع.';
-}
-
-function showAuth(mode) {
-  authMode = mode;
-  $('publicView').classList.add('hidden');
-  $('appView').classList.add('hidden');
-  $('authView').classList.remove('hidden');
-  $('authTitle').textContent = mode === 'register' ? 'إنشاء حساب جديد' : 'تسجيل الدخول';
-  $('authSubmit').textContent = mode === 'register' ? 'إنشاء الحساب' : 'دخول';
-  const nameInput = $('authForm').querySelector('[name=name]');
-  nameInput.parentElement.classList.toggle('hidden', mode === 'login');
-  nameInput.required = (mode === 'register');
-}
-
-function showPublic() {
-  $('authView').classList.add('hidden');
-  $('appView').classList.add('hidden');
-  $('publicView').classList.remove('hidden');
-}
-
-window.showAuth = showAuth;
-window.showPublic = showPublic;
-window.logout = async () => { await signOut(auth); };
-
-$('googleLoginBtn').addEventListener('click', async () => {
-  const b = $('googleLoginBtn');
-  b.disabled = true;
-  try {
-    const provider = new GoogleAuthProvider();
-    provider.setCustomParameters({ prompt: 'select_account' });
-    await signInWithPopup(auth, provider);
-  } catch (e) {
-    alert(errMsg(e));
-  } finally {
-    b.disabled = false;
-  }
-});
-
-function showView(id) {
-  document.querySelectorAll('.appPage').forEach(x => x.classList.toggle('hidden', x.id !== id));
-  document.querySelectorAll('.navbtn').forEach(x => x.classList.toggle('active', x.dataset.view === id));
-}
-
-$('sideNav').addEventListener('click', e => {
-  const b = e.target.closest('[data-view]');
-  if (b) showView(b.dataset.view);
-});
-
-$('authForm').addEventListener('submit', async e => {
-  e.preventDefault();
-  const f = Object.fromEntries(new FormData(e.target));
-  const btn = $('authSubmit');
-  btn.disabled = true;
-  try {
-    if (authMode === 'register') {
-      const cred = await createUserWithEmailAndPassword(auth, f.email.trim(), f.password);
-      await updateProfile(cred.user, { displayName: f.name.trim() });
-      await setDoc(doc(db, 'users', cred.user.uid), {
-        uid: cred.user.uid,
-        name: f.name.trim(),
-        email: f.email.trim().toLowerCase(),
-        role: 'متدرب',
-        createdAt: serverTimestamp()
-      });
-    } else {
-      await signInWithEmailAndPassword(auth, f.email.trim(), f.password);
-    }
-    e.target.reset();
-  } catch (err) {
-    status('فشل تسجيل الدخول: ' + errMsg(err), 'err');
-    alert('تعذر إتمام العملية: ' + errMsg(err));
-  } finally {
-    btn.disabled = false;
-  }
-});
-
-const reset = document.createElement('p');
-reset.className = 'muted';
-reset.innerHTML = '<span class="link" id="resetPass">نسيت كلمة المرور؟ إرسال رابط استعادة</span>';
-$('authForm').after(reset);
-$('resetPass').onclick = async () => {
-  const email = $('authForm').elements.email.value.trim();
-  if (!email) return alert('اكتب بريدك الإلكتروني أولاً.');
-  try {
-    await sendPasswordResetEmail(auth, email);
-    alert('تم إرسال رابط استعادة كلمة المرور إلى بريدك.');
-  } catch (e) {
-    alert(errMsg(e));
-  }
-};
-
-async function loadCollection(key) {
-  try {
-    let snap;
-    try {
-      snap = await getDocs(query(collection(db, key), orderBy('createdAt', 'desc')));
-    } catch (_) {
-      snap = await getDocs(collection(db, key));
-    }
-    cache[key] = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-  } catch (err) {
-    cache[key] = [];
-    loadErrors.push({ key, code: err?.code, message: errMsg(err) });
-  }
-}
-
-async function loadAll() {
-  loadErrors = [];
-  const collections = ['courses', 'live', 'content', 'quizzes', 'activities', 'submissions', 'quiz_results', 'certificates', 'users'];
-  await Promise.all(collections.map(k => loadCollection(k)));
-  render();
-
-  const syncEl = $('syncAlert');
-  const helpEl = $('firestoreHelp');
-  if (loadErrors.length) {
-    const hasPermErr = loadErrors.some(e => e.code === 'permission-denied' || e.code === 'failed-precondition');
-    syncEl.className = 'notice err';
-    syncEl.textContent = 'تنبيه أثناء تحميل بعض الأقسام: ' + loadErrors.map(e => `${e.key} (${e.message})`).join(' | ');
-    helpEl.classList.toggle('hidden', !hasPermErr);
-  } else {
-    syncEl.className = 'notice ok';
-    syncEl.textContent = 'تمت مزامنة جميع أقسام المنصة بنجاح مع قاعدة بيانات EduTrain Pro السحابية.';
-    helpEl.classList.add('hidden');
-  }
-}
-
-async function addForm(id, key) {
-  $(id).addEventListener('submit', async e => {
-    e.preventDefault();
-    if (!current || !['مدرب', 'admin'].includes(profile?.role)) {
-      alert('هذه الوظيفة متاحة لحسابات المدربين والمسؤولين فقط.');
-      return;
-    }
-    const f = Object.fromEntries(new FormData(e.target));
-    const btn = e.target.querySelector('button');
-    if (btn) btn.disabled = true;
-    try {
-      await addDoc(collection(db, key), {
-        ...f,
-        ownerUid: current.uid,
-        ownerName: profile.name || profile.email,
-        createdAt: serverTimestamp()
-      });
-      e.target.reset();
-      await loadCollection(key);
-      render();
-      alert('تم الحفظ في قاعدة البيانات السحابية بنجاح.');
-    } catch (err) {
-      alert(errMsg(err));
-    } finally {
-      if (btn) btn.disabled = false;
-    }
-  });
-}
-
-for (const [id, key] of [
-  ['courseForm', 'courses'],
-  ['liveForm', 'live'],
-  ['contentForm', 'content'],
-  ['quizForm', 'quizzes'],
-  ['activityForm', 'activities']
-]) addForm(id, key);
-
-$('seedDemoBtn').addEventListener('click', async () => {
-  if (!current || !['مدرب', 'admin'].includes(profile?.role)) {
-    return alert('هذه الميزة متاحة لحسابات المدربين والمسؤولين.');
-  }
-  const btn = $('seedDemoBtn');
-  btn.disabled = true;
-  try {
-    const base = {
-      ownerUid: current.uid,
-      ownerName: profile.name || profile.email,
-      createdAt: serverTimestamp()
-    };
-    await addDoc(collection(db, 'courses'), {
-      title: 'أساسيات التصميم التعليمي الرقمي',
-      category: 'تكنولوجيا التعليم',
-      description: 'تصميم وبناء وحدات تدريبية تفاعلية متكاملة وفق المعايير الحديثة.',
-      trainer: profile.name || 'د. محمد جابر شرابي',
-      ...base
-    });
-    await addDoc(collection(db, 'live'), {
-      title: 'الجلسة الافتتاحية المباشرة: مدخل إلى التعليم الذكي',
-      course: 'أساسيات التصميم التعليمي الرقمي',
-      platform: 'Google Meet',
-      date: '2026-12-20T19:00',
-      url: 'https://meet.google.com',
-      ...base
-    });
-    await addDoc(collection(db, 'content'), {
-      title: 'الوحدة الأولى: صياغة الأهداف ونواتج التعلم',
-      course: 'أساسيات التصميم التعليمي الرقمي',
-      type: 'نص تعليمي',
-      url: '',
-      body: 'تبدأ عملية التصميم التعليمي بتحديد احتياجات المتدربين وصياغة نواتج تعلم قابلة للقياس، يليها اختيار الأنشطة التدريبية وأدوات التقييم المناسبة.',
-      ...base
-    });
-    await addDoc(collection(db, 'quizzes'), {
-      title: 'الاختبار التكويني الأول',
-      question: 'ما الخطوة الأولى الأساسية عند بناء برنامج تدريبي إلكتروني؟',
-      a: 'تحديد الأهداف ونواتج التعلم',
-      b: 'اختيار ألوان الواجهة',
-      c: 'إضافة مؤثرات انتقالية',
-      answer: 'a',
-      ...base
-    });
-    await addDoc(collection(db, 'activities'), {
-      title: 'التكليف العملي الأول: خطة وحدة تدريبية',
-      course: 'أساسيات التصميم التعليمي الرقمي',
-      instructions: 'قم بكتابة تصور مختصر لوحدة تدريبية في مجال تخصصك يتضمن: العنوان، الفئة المستهدفة، وثلاثة أهداف تدريبية قابلة للقياس.',
-      ...base
-    });
-    if (profile.role === 'admin') {
-      const code = 'EDU-DEMO-' + Math.random().toString(36).slice(2, 7).toUpperCase();
-      await addDoc(collection(db, 'certificates'), {
-        code,
-        userUid: current.uid,
-        traineeName: profile.name || profile.email,
-        traineeEmail: profile.email || '',
-        courseTitle: 'أساسيات التصميم التعليمي الرقمي',
-        issueDate: new Date().toISOString().slice(0, 10),
-        trainer: profile.name || 'د. محمد جابر شرابي',
-        note: 'شهادة تجريبية للتحقق والطباعة',
-        issuedBy: current.uid,
-        createdAt: serverTimestamp()
-      });
-    }
-    await loadAll();
-    alert('تمت إضافة البيانات التجريبية بنجاح وتحديث جميع الأقسام.');
-  } catch (err) {
-    alert('تعذر إضافة البيانات التجريبية: ' + errMsg(err));
-  } finally {
-    btn.disabled = false;
-  }
-});
-
-$('reloadBtn').addEventListener('click', async () => {
-  if (current) await loadAll();
-});
-
-$('certificateForm').addEventListener('submit', async e => {
-  e.preventDefault();
-  if (profile?.role !== 'admin') return alert('إصدار الشهادات متاح لمسؤول المنصة فقط.');
-  const f = Object.fromEntries(new FormData(e.target));
-  const trainee = cache.users.find(u => (u.uid || u.id) === f.userUid);
-  if (!trainee) return alert('لم يتم العثور على حساب المتدرب.');
-  const code = 'EDU-' + Date.now().toString(36).toUpperCase() + '-' + Math.random().toString(36).slice(2, 7).toUpperCase();
-  try {
-    await addDoc(collection(db, 'certificates'), {
-      code,
-      userUid: trainee.uid || trainee.id,
-      traineeName: trainee.name || trainee.email,
-      traineeEmail: trainee.email || '',
-      courseTitle: f.courseTitle,
-      issueDate: f.issueDate,
-      trainer: f.trainer || profile.name || '',
-      note: f.note || '',
-      issuedBy: current.uid,
-      createdAt: serverTimestamp()
-    });
-    e.target.reset();
-    await loadCollection('certificates');
-    render();
-    alert('تم إصدار الشهادة وحفظها بنجاح. رقم التحقق: ' + code);
-  } catch (err) {
-    alert('تعذر إصدار الشهادة: ' + errMsg(err));
-  }
-});
-
-$('verifyForm').addEventListener('submit', e => {
-  e.preventDefault();
-  const code = new FormData(e.target).get('code').trim().toUpperCase();
-  const cert = cache.certificates.find(x => (x.code || '').toUpperCase() === code);
-  $('verifyResult').innerHTML = cert
-    ? `<div class="notice ok"><b>شهادة صحيحة ومسجلة في EduTrain Pro</b><br>المتدرب: ${esc(cert.traineeName)}<br>الدورة: ${esc(cert.courseTitle)}<br>تاريخ الإصدار: ${esc(cert.issueDate)}<br>رقم التحقق: ${esc(cert.code)}</div>`
-    : '<div class="notice">لم يتم العثور على شهادة بهذا الرقم ضمن السجل المحمّل.</div>';
-});
-
-window.printCertificate = id => {
-  const c = cache.certificates.find(x => x.id === id);
-  if (!c) return;
-  const w = window.open('', '_blank');
-  if (!w) return alert('اسمح بالنوافذ المنبثقة لطباعة الشهادة.');
-  w.document.write(`<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>شهادة تدريب</title>
-  <style>body{font-family:Tahoma,Arial;padding:35px;color:#17365f}.cert{border:8px double #2b70b8;padding:55px;text-align:center;min-height:440px}h1{font-size:38px;color:#174d87}h2{font-size:28px}p{font-size:20px;line-height:2}.code{margin-top:35px;font-size:14px;color:#555}</style>
-  <div class="cert"><h1>EduTrain Pro</h1><h2>شهادة إتمام برنامج تدريبي</h2><p>تشهد منظومة EduTrain Pro بأن</p><h2>${esc(c.traineeName)}</h2><p>قد أتم/أتمت البرنامج التدريبي</p><h2>${esc(c.courseTitle)}</h2><p>وذلك بتاريخ ${esc(c.issueDate)}</p><p>المدرب / الجهة: ${esc(c.trainer || 'EduTrain Pro')}</p><div class="code">رقم التحقق: ${esc(c.code)}</div></div>
-  <script>window.onload=()=>window.print()<\/script></html>`);
-  w.document.close();
-};
-
-window.changeRole = async (uid, role) => {
-  if (profile?.role !== 'admin') return alert('هذه الصلاحية للمسؤول فقط.');
-  if (!['متدرب', 'مدرب', 'admin'].includes(role)) return;
-  try {
-    await updateDoc(doc(db, 'users', uid), { role });
-    await loadCollection('users');
-    render();
-    alert('تم تحديث صلاحية المستخدم بنجاح.');
-  } catch (e) {
-    alert(errMsg(e));
-  }
-};
-
-window.removeItem = async (key, id) => {
-  if (!confirm('هل تريد حذف هذا العنصر؟')) return;
-  try {
-    await deleteDoc(doc(db, key, id));
-    await loadCollection(key);
-    render();
-  } catch (e) {
-    alert(errMsg(e));
-  }
-};
-
-window.submitActivity = async (e, activityId, activityTitle) => {
-  e.preventDefault();
-  if (!current) return;
-  const answer = new FormData(e.target).get('response').trim();
-  if (!answer) return;
-  try {
-    await addDoc(collection(db, 'submissions'), {
-      activityId,
-      activityTitle,
-      userUid: current.uid,
-      userName: profile?.name || current.email,
-      response: answer,
-      createdAt: serverTimestamp()
-    });
-    e.target.reset();
-    await loadCollection('submissions');
-    render();
-    alert('تم إرسال تسليم النشاط بنجاح.');
-  } catch (err) {
-    alert('تعذر تسليم النشاط: ' + errMsg(err));
-  }
-};
-
-window.answerQuiz = async (e, id) => {
-  e.preventDefault();
-  const q = cache.quizzes.find(x => x.id === id);
-  const ans = new FormData(e.target).get('ans');
-  const isCorrect = ans === q.answer;
-  $('quizResult' + id).textContent = isCorrect ? ' ✓ إجابة صحيحة' : ' ✕ إجابة غير صحيحة';
-  if (current) {
-    try {
-      await addDoc(collection(db, 'quiz_results'), {
-        quizId: id,
-        quizTitle: q.title,
-        userUid: current.uid,
-        userName: profile?.name || current.email,
-        selected: ans,
-        correct: isCorrect,
-        createdAt: serverTimestamp()
-      });
-    } catch (_) {}
-  }
-  return false;
-};
-
-function cardList(items, fn, emptyText = 'لا توجد عناصر مضافة حتى الآن.') {
-  return items.length ? items.map(fn).join('') : `<div class="empty">${emptyText}</div>`;
-}
-
-function render() {
-  const canManage = ['مدرب', 'admin'].includes(profile?.role);
-  const visibleCerts = cache.certificates.filter(x => profile?.role === 'admin' || x.userUid === current?.uid);
-
-  $('nCourses').textContent = cache.courses.length;
-  $('nSessions').textContent = cache.live.length;
-  $('nContent').textContent = cache.content.length;
-  $('nQuizzes').textContent = cache.quizzes.length;
-  $('nActivities').textContent = cache.activities.length;
-  $('nCertificates').textContent = visibleCerts.length;
-  $('nUsers').textContent = cache.users.length;
-  $('nSubmissions').textContent = cache.submissions.length;
-
-  const emptyHint = canManage
-    ? 'لا توجد عناصر مضافة حتى الآن. استخدم النموذج أعلاه أو زر «إضافة بيانات تجريبية متكاملة» في لوحة التحكم.'
-    : 'لا توجد عناصر منشورة في هذا القسم حالياً.';
-
-  const coursesHtml = cardList(cache.courses, x => `
-    <article class="course">
-      <div class="course-top"><span class="course-mark">ED</span></div>
-      <div class="course-body">
-        <span class="pill">${esc(x.category || 'دورة تدريبية')}</span>
-        <h3>${esc(x.title)}</h3>
-        <p class="muted">${esc(x.description || '')}</p>
-        <p class="muted">المدرب: ${esc(x.trainer || x.ownerName || '')}</p>
-        ${canManage ? `<button class="btn red small" onclick="removeItem('courses','${x.id}')">حذف</button>` : ''}
-      </div>
-    </article>`, emptyHint);
-  $('courseList').innerHTML = coursesHtml;
-  $('dashCourses').innerHTML = coursesHtml;
-
-  $('liveList').innerHTML = cardList(cache.live, x => `
-    <div class="panel">
-      <h3>${esc(x.title)}</h3>
-      <p class="muted">${esc(x.platform || 'جلسة مباشرة')} · ${esc(x.date || 'غير محدد')} · ${esc(x.course || '')}</p>
-      <div class="row">
-        <a class="btn" href="${esc(x.url)}" target="_blank" rel="noopener">الانضمام للاجتماع</a>
-        ${canManage ? `<button class="btn red small" onclick="removeItem('live','${x.id}')">حذف</button>` : ''}
-      </div>
-    </div>`, emptyHint);
-
-  $('contentList').innerHTML = cardList(cache.content, x => `
-    <div class="panel">
-      <h3>${esc(x.title)}</h3>
-      <span class="pill">${esc(x.type || 'محتوى')}</span>
-      <p class="muted">${esc(x.course || '')}</p>
-      <p style="white-space:pre-wrap;line-height:1.8">${esc(x.body || '')}</p>
-      <div class="row">
-        ${x.url ? `<a class="btn ghost small" href="${esc(x.url)}" target="_blank" rel="noopener">فتح المصدر</a>` : ''}
-        ${canManage ? `<button class="btn red small" onclick="removeItem('content','${x.id}')">حذف</button>` : ''}
-      </div>
-    </div>`, emptyHint);
-
-  $('quizList').innerHTML = cardList(cache.quizzes, x => `
-    <div class="panel">
-      <h3>${esc(x.title)}</h3>
-      <p><b>${esc(x.question)}</b></p>
-      <form onsubmit="return answerQuiz(event,'${x.id}')">
-        <label class="row"><input type="radio" name="ans" value="a" required style="width:auto"> ${esc(x.a)}</label>
-        <label class="row"><input type="radio" name="ans" value="b" style="width:auto"> ${esc(x.b)}</label>
-        ${x.c ? `<label class="row"><input type="radio" name="ans" value="c" style="width:auto"> ${esc(x.c)}</label>` : ''}
-        <div class="row" style="margin-top:10px">
-          <button class="btn small">إرسال الإجابة</button>
-          <span id="quizResult${x.id}" class="muted"></span>
-          ${canManage ? `<button type="button" class="btn red small" onclick="removeItem('quizzes','${x.id}')">حذف</button>` : ''}
-        </div>
-      </form>
-    </div>`, emptyHint);
-
-  $('activityList').innerHTML = cardList(cache.activities, x => {
-    const subs = cache.submissions.filter(s => s.activityId === x.id && (canManage || s.userUid === current?.uid));
-    return `
-    <div class="panel">
-      <h3>${esc(x.title)}</h3>
-      <p class="muted">${esc(x.course || '')}</p>
-      <p style="white-space:pre-wrap">${esc(x.instructions || '')}</p>
-      <form onsubmit="submitActivity(event,'${x.id}','${esc(x.title)}')" class="subbox">
-        <label>تسليم إجابتك أو رابط عملك:</label>
-        <textarea name="response" required placeholder="اكتب حلك هنا أو الصق رابط الملف..." style="margin:6px 0"></textarea>
-        <div class="row">
-          <button class="btn small">إرسال التسليم</button>
-          ${canManage ? `<button type="button" class="btn red small" onclick="removeItem('activities','${x.id}')">حذف النشاط</button>` : ''}
-        </div>
-      </form>
-      ${subs.length ? `<div class="subbox"><b>التسليمات (${subs.length}):</b>` + subs.map(s => `<p class="muted" style="margin:6px 0;border-bottom:1px solid var(--line);padding-bottom:6px"><b>${esc(s.userName)}:</b> ${esc(s.response)}</p>`).join('') + `</div>` : ''}
-    </div>`;
-  }, emptyHint);
-
-  $('userList').innerHTML = profile?.role === 'admin' && cache.users.length
-    ? '<div class="tablewrap"><table><tr><th>الاسم</th><th>البريد</th><th>الصلاحية</th></tr>' +
-      cache.users.map(u => `<tr><td>${esc(u.name)}</td><td>${esc(u.email)}</td><td>
-        <select onchange="changeRole('${esc(u.uid || u.id)}',this.value)">
-          <option value="متدرب" ${u.role === 'متدرب' ? 'selected' : ''}>متدرب</option>
-          <option value="مدرب" ${u.role === 'مدرب' ? 'selected' : ''}>مدرب</option>
-          <option value="admin" ${u.role === 'admin' ? 'selected' : ''}>مسؤول</option>
-        </select></td></tr>`).join('') + '</table></div>'
-    : '<div class="empty">عرض وتعديل صلاحيات المستخدمين متاح لمسؤول المنصة (admin).</div>';
-
-  const traineeSelect = $('certificateUser');
-  if (traineeSelect) {
-    const old = traineeSelect.value;
-    traineeSelect.innerHTML = '<option value="">اختر المتدرب</option>' +
-      cache.users.map(u => `<option value="${esc(u.uid || u.id)}">${esc(u.name || u.email)} — ${esc(u.email)}</option>`).join('');
-    traineeSelect.value = old;
-  }
-
-  $('certificateList').innerHTML = cardList(visibleCerts, x => `
-    <div class="panel">
-      <h3>${esc(x.courseTitle)}</h3>
-      <p>المتدرب: ${esc(x.traineeName)} · تاريخ الإصدار: ${esc(x.issueDate)}</p>
-      <p class="muted">رقم التحقق: <b>${esc(x.code)}</b></p>
-      <button class="btn small" onclick="printCertificate('${x.id}')">طباعة الشهادة</button>
-    </div>`, 'لا توجد شهادات مسجلة لهذا الحساب حتى الآن.');
-
-  document.querySelectorAll('.trainerOnly').forEach(el => el.classList.toggle('hidden', !canManage));
-  document.querySelectorAll('.adminOnly').forEach(el => el.classList.toggle('hidden', profile?.role !== 'admin'));
-}
-
-onAuthStateChanged(auth, async user => {
-  current = user;
-  if (!user) {
-    profile = null;
-    $('appView').classList.add('hidden');
-    $('authView').classList.add('hidden');
-    $('publicView').classList.remove('hidden');
-    $('loginBtn').classList.remove('hidden');
-    $('logoutBtn').classList.add('hidden');
-    $('userLabel').textContent = '';
-    status('المنصة جاهزة. سجّل الدخول أو أنشئ حسابًا للبدء.', 'ok');
-    return;
-  }
-
-  try {
-    const snap = await getDoc(doc(db, 'users', user.uid));
-    if (!snap.exists()) {
-      const newProfile = {
-        uid: user.uid,
-        name: user.displayName || 'مستخدم جديد',
-        email: user.email,
-        role: 'متدرب',
-        createdAt: serverTimestamp()
-      };
-      await setDoc(doc(db, 'users', user.uid), newProfile);
-      profile = { ...newProfile, role: 'متدرب' };
-    } else {
-      profile = snap.data();
-    }
-  } catch (e) {
-    profile = { uid: user.uid, name: user.displayName || user.email, email: user.email, role: 'متدرب' };
-    status('تم تسجيل الدخول، ولكن تعذر قراءة ملف الصلاحيات من Firestore: ' + errMsg(e), 'err');
-  }
-
-  $('authView').classList.add('hidden');
-  $('publicView').classList.add('hidden');
-  $('appView').classList.remove('hidden');
-  $('loginBtn').classList.add('hidden');
-  $('logoutBtn').classList.remove('hidden');
-  $('userLabel').textContent = (profile.name || user.email) + ' · ' + profile.role;
-  $('welcome').textContent = 'مرحباً ' + (profile.name || 'بك') + ' في EduTrain Pro';
-  showView('dashboard');
-  status('تم الاتصال بنجاح بقاعدة بيانات EduTrain Pro السحابية.', 'ok');
-  await loadAll();
-});
-</script>
-</body>
-</html>
+window.answerQuiz=async(e,id)=>{e.preventDefault();const q=cache.quizzes.find(x=>x.id===id),ans=new FormData(e.target).get('ans');$('quizResult'+id).textContent=ans===q.answer?' ✓ إجابة صحيحة':' ✕ إجابة غير صحيحة';return false};
+onAuthStateChanged(auth,async user=>{current=user;if(!user){profile=null;$('appView').classList.add('hidden');$('authView').classList.add('hidden');$('publicView').classList.remove('hidden');$('loginBtn').classList.remove('hidden');$('logoutBtn').classList.add('hidden');$('userLabel').textContent='';status('المنصة جاهزة. سجّل الدخول أو أنشئ حسابًا للبدء.',true);return}
+try{const snap=await getDoc(doc(db,'users',user.uid));if(!snap.exists()){await setDoc(doc(db,'users',user.uid),{uid:user.uid,name:user.displayName||'مستخدم جديد',email:user.email,role:'متدرب',createdAt:serverTimestamp()});profile={uid:user.uid,name:user.displayName||'مستخدم جديد',email:user.email,role:'متدرب'}}else profile=snap.data();
+$('authView').classList.add('hidden');$('publicView').classList.add('hidden');$('appView').classList.remove('hidden');$('loginBtn').classList.add('hidden');$('logoutBtn').classList.remove('hidden');$('userLabel').textContent=(profile.name||user.email)+' · '+profile.role; $('welcome').textContent='مرحباً '+(profile.name||'بك')+' في EduTrain Pro';await loadAll();showView('dashboard');status('تم الاتصال بنجاح بقاعدة بيانات EduTrain Pro السحابية.',true);
+}catch(e){status('تعذر تحميل الملف الشخصي أو البيانات. تأكد من تفعيل Firestore ونشر قواعد الأمان. '+errMsg(e));console.error(e)}});
+</script></body></html>
